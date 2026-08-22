@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAURAV.EXE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grid-overlay"></div>
+<div class="scanline"></div>
+<div class="crt-vignette"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#" class="brand">GAURAV<span class="brand-dot">.EXE</span></a>
+    <div class="hud">
+      <span class="hud-item">🪙 <span id="coin-count">00</span></span>
+      <span class="hud-item">HI-SCORE <span id="hi-score">009900</span></span>
+      <button id="music-toggle" class="music-btn" aria-pressed="false">♪ MUSIC: OFF</button>
+    </div>
+    <nav>
+      <a href="#about">STATUS</a>
+      <a href="#projects">SELECT</a>
+      <a href="#math">BOSS</a>
+      <a href="#contact">CONTINUE</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO / TITLE SCREEN -->
+  <section class="hero">
+    <canvas id="fighter-canvas" class="fighter-canvas"></canvas>
+    <div class="hero-inner">
+      <p class="eyebrow">◆ PERSONAL SITE ◆ 1 PLAYER</p>
+      <h1 class="hero-name">GAURAV<span class="dot">_</span></h1>
+      <p class="hero-sub">THE BUILDER THAT GROWS WITH YOU</p>
+      <p class="hero-tag">Agentic CLIs, terminal UIs, and the occasional olympiad
+        proof. Insert coin to continue.</p>
+      <div class="hero-links">
+        <a href="#projects" class="btn btn--solid">PRESS START</a>
+        <a href="#contact" class="btn btn--ghost">CONTINUE?</a>
+      </div>
+      <p class="status-line">
+        <span class="status-dot"></span>
+        NOW LOADING: <span class="accent">OPENCLAW</span> — hunting bugs, shipping fixes
+      </p>
+      <p class="tap-hint">TAP THE ARENA ABOVE TO THROW A PUNCH →</p>
+    </div>
+  </section>
+
+  <!-- STATUS SCREEN (about) -->
+  <section id="about" class="feature-section">
+    <p class="feature-eyebrow">▸ STATUS SCREEN</p>
+    <div class="feature-grid">
+
+      <article class="feature">
+        <p class="feature-num">STAT 01 — ORIGIN</p>
+        <h3>STARTED FROM ZERO</h3>
+        <p>No CS degree, no head start — just curiosity and a stubborn need to
+          understand how things work under the hood. NumPy XOR network to a
+          GPT trained on Shakespeare, built one project at a time.
+          I am currently Studying in 9th Grade at Sant Tukaram National Model School, Latur, Maharashtra, India.
+          I an also at Allen, Latur Currently In TIMN-02 batch.
+          From last I have been preparing for IOQM And I have been learning Python and C++ Programming Language.
+          My Date of Birth is 12th Setember 2011. I have Asus Tuf A16 FA607NU laptop. 
+        </p>
+        <div class="bar-row"><span class="bar-label">CURIOSITY</span><div class="bar"><div class="bar-fill" style="width:95%"></div></div></div>
+      </article>
+
+      <article class="feature">
+        <p class="feature-num">STAT 02 — CLASS</p>
+        <h3>PYTHON, TERMINAL-FIRST</h3>
+        <p>Most of my time is spent in the terminal, building agentic tools —
+          things with memory, personality, and enough self-awareness to know
+          when they're lying about writing a file.</p>
+        <div class="bar-row"><span class="bar-label">CODE PWR</span><div class="bar"><div class="bar-fill" style="width:82%"></div></div></div>
+      </article>
+
+      <article class="feature">
+        <p class="feature-num">STAT 03 — RIG</p>
+        <h3>Asus_Tuf_A16_FA607NU . RTX 4050 · 16GB DDR5</h3>
+        <p>Everything from small local models to full training runs happens
+          on a single laptop. No cloud cluster required to learn how this
+          stuff actually works.</p>
+        <div class="bar-row"><span class="bar-label">GPU HP</span><div class="bar"><div class="bar-fill" style="width:68%"></div></div></div>
+      </article>
+
+      <article class="feature">
+        <p class="feature-num">STAT 04 — SIDE QUEST</p>
+        <h3>IOQM · DIY HARDWARE</h3>
+        <p>When I'm not coding, I'm deep in a combinatorics problem prepping
+          for the IOQM, or soldering something onto an ESP32 that probably
+          didn't need to exist.</p>
+        <div class="bar-row"><span class="bar-label">MATH XP</span><div class="bar"><div class="bar-fill" style="width:88%"></div></div></div>
+      </article>
+
+      <article class="feature feature--wide">
+        <p class="feature-num">STAT 05 — DREAM</p>
+        <h3>Contributing TO this World!!</h3>
+        <p>The end goal is to create technology that makes a real difference in people's lives.
+          not only in terms of convenience, but also in terms of accessibility, education, and empowerment.
+          I also wanted to Give my own therom in Mathematics and Understand the Secrets of the Universe.
+        </p>
+        <div class="bar-row"><span class="bar-label">AMBITION</span><div class="bar"><div class="bar-fill" style="width:100%"></div></div></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- CHARACTER SELECT (projects) -->
+  <section id="projects" class="section">
+    <p class="feature-eyebrow">▸ SELECT YOUR FIGHTER</p>
+
+    <div class="project-list">
+
+      <article class="project">
+        <div class="project-top">
+          <h3>HERCULES</h3>
+          <span class="project-status">CLEARED</span>
+        </div>
+        <p class="project-desc">A full-featured agentic CLI with SQLite-backed
+          persistent memory, a YAML-based skills system, an anti-hallucination
+          guard that catches claimed file writes with no matching tool call,
+          Edge-TTS voice output, and an animated boot sequence I probably
+          spent too long tuning.</p>
+        <ul class="project-tags">
+          <li>PYTHON</li><li>KIMI K2</li><li>SQLITE</li><li>PROMPT_TOOLKIT</li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <div class="project-top">
+          <h3>OPENCLAW CONTRIB</h3>
+          <span class="project-status">IN PROGRESS</span>
+        </div>
+        <p class="project-desc">Digging into a 380k-star TypeScript monorepo one bug
+          at a time — from tracking down a Telegram bot outage caused by a
+          stuck concurrency counter, to shaping a ClawHub skill submission
+          inspired by Hercules's self-verification guard.</p>
+        <ul class="project-tags">
+          <li>TYPESCRIPT</li><li>OSS</li><li>CLAWHUB</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- BOSS BATTLE (math) -->
+  <section id="math" class="section">
+    <p class="feature-eyebrow">▸ BOSS BATTLE: IOQM</p>
+    <div class="math-block">
+      <div class="boss-hp-row">
+        <span class="boss-name">IOQM</span>
+        <div class="bar boss-bar"><div class="bar-fill boss-fill" style="width:60%"></div></div>
+      </div>
+      <p>Outside the terminal, I'm preparing for the <span class="accent">IOQM</span>
+        (Indian Olympiad Qualifier in Mathematics). Combinatorics is where I
+        spend most of my thinking time — counting arguments, graph colorings,
+        friendship-graph structures — with number theory and geometry close behind.</p>
+      <div class="math-tags">
+        <span>COMBINATORICS</span>
+        <span>NUMBER THEORY</span>
+        <span>GEOMETRY</span>
+        <span>ALGEBRA</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTINUE SCREEN (contact) -->
+  <section id="contact" class="section section--last">
+    <p class="feature-eyebrow">▸ CONTINUE?</p>
+    <div class="contact-block">
+      <div class="contact-links">
+        <a href="https://github.com/" target="_blank" rel="noopener">GITHUB ▸</a>
+        <a href="mailto:hello@example.com">EMAIL ▸</a>
+        <a href="#" target="_blank" rel="noopener">TWITTER / X ▸</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <span>© GAURAV.EXE · NO CONTINUES LOST · BUILT BY HAND</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
