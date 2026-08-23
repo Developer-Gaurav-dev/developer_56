@@ -72,8 +72,10 @@ The personal introduction, goals, interests, project direction, and final creati
 
 ## Author
 
-**Gaurav**  
-GitHub: [Developer-Gaurav-dev](https://github.com/Developer-Gaurav-dev)  
+**Gaurav**
+
+GitHub: [Developer-Gaurav-dev](https://github.com/Developer-Gaurav-dev)
+
 Email: [developergaurav56@gmail.com](mailto:developergaurav56@gmail.com)
 
 ---
