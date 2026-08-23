@@ -56,6 +56,10 @@
   let announceT = 0;
   let coins = 0;
   let hiScore = 9900;
+  let comboCount = 0;
+  let comboSide = null;
+  let comboFlashT = 0;
+  let comboText = "";
 
   const coinEl = document.getElementById("coin-count");
   const hiEl = document.getElementById("hi-score");
@@ -84,6 +88,46 @@
     }
   }
 
+  // ---- shared audio context for both music + one-shot sfx ----
+  let sharedCtx = null;
+  function getAudioCtx() {
+    if (!sharedCtx) {
+      sharedCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (sharedCtx.state === "suspended") sharedCtx.resume();
+    return sharedCtx;
+  }
+
+  function playBlip(freq, dur, type, gainVal) {
+    try {
+      const ac = getAudioCtx();
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      osc.type = type || "square";
+      osc.frequency.setValueAtTime(freq, ac.currentTime);
+      gain.gain.setValueAtTime(gainVal || 0.08, ac.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(ac.destination);
+      osc.start();
+      osc.stop(ac.currentTime + dur + 0.02);
+    } catch (e) { /* audio blocked before first gesture — ignore */ }
+  }
+
+  function playHitSfx() {
+    playBlip(180 + Math.random() * 60, 0.09, "square", 0.09);
+  }
+
+  function playHoverSfx() {
+    playBlip(880, 0.04, "square", 0.03);
+  }
+
+  function playSecretSfx() {
+    [523, 659, 784, 1047].forEach((f, i) => {
+      setTimeout(() => playBlip(f, 0.12, "square", 0.07), i * 80);
+    });
+  }
+
   function attack(attacker, defender) {
     if (attacker.state !== "idle" || defender.state === "ko") return;
     attacker.state = "punch";
@@ -98,9 +142,25 @@
     const hitX = defender.x + (defender.facing * -18);
     spawnSpark(hitX, defender.baseY - 34, COLORS.spark);
     addCoins(1);
+    playHitSfx();
+
+    // combo tracking: consecutive hits from the SAME attacker side
+    if (comboSide === attacker.side) {
+      comboCount++;
+    } else {
+      comboSide = attacker.side;
+      comboCount = 1;
+    }
+    if (comboCount >= 3) {
+      comboText = comboCount + " HIT COMBO!";
+      comboFlashT = 45;
+    }
+
     if (defender.hp <= 0) {
       defender.state = "ko";
       setAnnounce(defender.side === "left" ? "PLAYER 2 WINS!" : "PLAYER 1 WINS!", 90);
+      comboCount = 0;
+      comboSide = null;
     }
   }
 
@@ -127,6 +187,7 @@
 
   function update() {
     if (announceT > 0) announceT--;
+    if (comboFlashT > 0) comboFlashT--;
 
     // idle bob
     p1.bob += 0.06; p2.bob += 0.06;
@@ -213,12 +274,15 @@
       lean = 0;
     }
 
+    const giant = document.body.classList.contains("konami-active");
+    const scale = giant ? 1.7 : 1;
     const x = f.x + lean;
     const y = f.baseY + bobY + (f.state === "ko" ? 18 : 0);
     const w = 26, h = f.state === "ko" ? 34 : 56;
 
     ctx.save();
     ctx.translate(x, y);
+    ctx.scale(scale, scale);
 
     // shadow
     ctx.fillStyle = "rgba(0,0,0,0.4)";
@@ -289,6 +353,22 @@
     ctx.restore();
   }
 
+  function drawCombo() {
+    if (comboFlashT <= 0) return;
+    const scale = comboFlashT > 38 ? (45 - comboFlashT) / 7 : 1;
+    ctx.save();
+    ctx.globalAlpha = Math.min(1, comboFlashT / 15);
+    ctx.font = (11 * scale) + "px 'Press Start 2P', monospace";
+    ctx.textAlign = "center";
+    const cx = comboSide === "left" ? W * 0.28 : W * 0.72;
+    const cy = H * 0.55;
+    ctx.fillStyle = "#000000";
+    ctx.fillText(comboText, cx + 2, cy + 2);
+    ctx.fillStyle = comboSide === "left" ? COLORS.p1 : COLORS.p2;
+    ctx.fillText(comboText, cx, cy);
+    ctx.restore();
+  }
+
   let t = 0;
   function render() {
     t += 1;
@@ -304,6 +384,7 @@
     drawHPBar(p1, floorY);
     drawHPBar(p2, floorY);
     drawAnnounce();
+    drawCombo();
   }
 
   let last = 0;
@@ -322,6 +403,47 @@
     setAnnounce("ROUND 1", 60);
     requestAnimationFrame(loop);
     initMusic();
+    initHoverSfx();
+    initKonami();
+  }
+
+  // ---- hover blips on buttons/links ----
+  function initHoverSfx() {
+    const targets = document.querySelectorAll(".btn, .contact-links a, .project, .math-tags span, nav a");
+    targets.forEach(el => {
+      el.addEventListener("mouseenter", playHoverSfx);
+    });
+  }
+
+  // ---- konami code easter egg ----
+  function initKonami() {
+    const seq = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];
+    let pos = 0;
+    let triggered = false;
+
+    document.addEventListener("keydown", (e) => {
+      const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      if (key === seq[pos]) {
+        pos++;
+        if (pos === seq.length) {
+          pos = 0;
+          fireKonami();
+        }
+      } else {
+        pos = (key === seq[0]) ? 1 : 0;
+      }
+    });
+
+    function fireKonami() {
+      if (triggered) return;
+      triggered = true;
+      playSecretSfx();
+      setAnnounce("★ CHEAT CODE! ★", 100);
+      document.body.classList.add("konami-active");
+      canvas.classList.add("screen-shake");
+      setTimeout(() => canvas.classList.remove("screen-shake"), 500);
+      setTimeout(() => { document.body.classList.remove("konami-active"); triggered = false; }, 6000);
+    }
   }
 
   // ===== original chiptune background loop (Web Audio API, synthesized) =====

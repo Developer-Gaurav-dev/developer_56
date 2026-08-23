@@ -153,6 +153,24 @@ main{
 }
 
 /* ---- hero / title screen ---- */
+.fighter-canvas.screen-shake{
+  animation: screen-shake 0.5s steps(2, end);
+}
+@keyframes screen-shake{
+  0%,100%{ transform: translate(0,0); }
+  20%{ transform: translate(-6px,4px); }
+  40%{ transform: translate(6px,-4px); }
+  60%{ transform: translate(-4px,-6px); }
+  80%{ transform: translate(4px,6px); }
+}
+body.konami-active .grid-overlay{
+  animation: konami-flash 0.4s steps(1) infinite;
+}
+@keyframes konami-flash{
+  0%,100%{ filter: hue-rotate(0deg); }
+  50%{ filter: hue-rotate(90deg); }
+}
+
 .hero{
   min-height: 78vh;
   display: flex;
@@ -354,6 +372,70 @@ main{
   );
 }
 
+/* ---- achievement badges ---- */
+.badges-row{ margin-top: 32px; }
+.badges-label{
+  font-family: var(--pixel);
+  font-size: 10px;
+  color: var(--grey);
+  margin: 0 0 14px 0;
+}
+.badges{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.badge{
+  font-family: var(--pixel);
+  font-size: 9px;
+  color: var(--white);
+  background: var(--black);
+  border: 2px solid var(--amber);
+  padding: 10px 12px;
+  transition: transform 0.1s steps(1), background 0.1s ease, color 0.1s ease;
+}
+.badge:hover{
+  background: var(--amber);
+  color: var(--black);
+  transform: translate(-2px,-2px);
+}
+
+/* ---- difficulty select ---- */
+.difficulty-row{ margin-top: 40px; }
+.difficulty-grid{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.diff-item{
+  font-size: 16px;
+  color: var(--white);
+  background: var(--panel);
+  border: 2px solid var(--line);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.diff-tag{
+  font-family: var(--pixel);
+  font-size: 8px;
+  padding: 5px 8px;
+  flex-shrink: 0;
+}
+.diff-easy .diff-tag{ background: var(--green); color: var(--black); }
+.diff-normal .diff-tag{ background: var(--amber); color: var(--black); }
+.diff-hard .diff-tag{ background: var(--red); color: var(--white); }
+
+/* ---- boss phase marker ---- */
+.boss-phase{
+  font-family: var(--pixel);
+  font-size: 9px;
+  color: var(--red);
+  flex-shrink: 0;
+  animation: title-blink 1.4s steps(1) infinite;
+}
+
 /* ---- project cards: character select ---- */
 .project-list{
   display: flex;
@@ -421,6 +503,7 @@ main{
   align-items: center;
   gap: 16px;
   margin-bottom: 26px;
+  flex-wrap: wrap;
 }
 .boss-name{
   font-family: var(--pixel);
@@ -505,6 +588,7 @@ main{
   .topbar-inner{ flex-direction: column; gap: 14px; align-items: flex-start; }
   nav{ gap: 16px; flex-wrap: wrap; }
   .feature-grid{ grid-template-columns: 1fr; }
+  .difficulty-grid{ grid-template-columns: 1fr; }
   .hero{ min-height: 60vh; }
   .section, .feature-section{ padding: 50px 0; }
   .hero-name{ text-shadow: 2px 2px 0 var(--red), 4px 4px 0 var(--amber-dim); }
